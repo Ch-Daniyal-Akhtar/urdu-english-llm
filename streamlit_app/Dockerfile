@@ -9,7 +9,7 @@ COPY --chown=app:app requirements.txt ./
 RUN python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch>=2.2" \
     && python -m pip install --no-cache-dir -r requirements.txt
 
-COPY --chown=app:app app.py project_data.json sample_prompts.json ./
+COPY --chown=app:app app.py styles.css project_data.json sample_prompts.json ./
 COPY --chown=app:app .streamlit/ .streamlit/
 
 EXPOSE 7860

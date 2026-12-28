@@ -1,64 +1,51 @@
-DEPLOY THE URDU–ENGLISH CHAT APP
+DEPLOY ZABAAN
 
-1. Prepare the model
+1. Streamlit Community Cloud
 
-The Git checkout contains the model configuration and card. To host the
-trained checkpoint in your own Hugging Face model repository, obtain its
-model.safetensors and tokenizer.json and put them in model_registry/final_bilingual.
+Push the project to your GitHub repository. In the Streamlit dashboard, create
+an app from the main branch and enter streamlit_app/app.py as the main file.
+Choose Python 3.11 in Advanced settings.
 
-From the project root, install the Hub CLI and sign in to your Hugging Face
-account with a token that can write to your repositories.
+  https://share.streamlit.io/
 
-  python -m pip install --upgrade huggingface_hub
-  hf auth login
+In Advanced settings → Secrets, add the Hugging Face repository ID for the
+merged Urdu–English checkpoint.
 
-Replace YOUR_HF_USERNAME with your account name and upload the complete folder.
+  MODEL_ID = "owner/model-name"
 
-  python streamlit_app/upload_to_hf.py --repo-id YOUR_HF_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft --folder model_registry/final_bilingual
+For a private model, add HF_TOKEN with read access to that repository. A public
+model can be downloaded anonymously. The app downloads the checkpoint on the
+first prompt. After it loads, check the sidebar for "Trained model · Hub" and
+try a prompt in each language. Copy your app's streamlit.app URL from the
+dashboard after it deploys.
 
-If you can already read a hosted copy of the trained checkpoint, you can use
-that repository's ID directly as MODEL_ID.
+2. Run locally
 
-2. Test the app locally
-
-Run these commands from the project root with Python 3.11.
+Run from the repository root with Python 3.11.
 
   python -m pip install -r streamlit_app/requirements.txt
+  $env:MODEL_ID = "owner/model-name"
   python -m streamlit run streamlit_app/app.py
 
-Streamlit prints the local app URL. It detects the local checkpoint when the
-required files are present. To test a hosted model in PowerShell, set MODEL_ID
-before running Streamlit.
+Set MODEL_ID to the Hub checkpoint you want to use. The app also detects a
+complete local checkpoint in model_registry/final_bilingual. The repository
+includes configs and a model card. To use the local source, place the weights
+and tokenizer in that directory and leave MODEL_ID unset.
 
-  $env:MODEL_ID = "YOUR_HF_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft"
-  python -m streamlit run streamlit_app/app.py
+3. Docker Space
 
-The app can also run with its labeled Qwen2.5-0.5B-Instruct fallback. Leave
-MODEL_ID unset if you want to use the fallback without a trained checkpoint.
-
-3. Deploy the app to a Docker Space
-
-Create a Space under your own account. Select Docker as the SDK. The Space
-configuration and Dockerfile in streamlit_app use port 7860.
+Create a Docker Space in your Hugging Face account. The app container uses
+port 7860.
 
   https://huggingface.co/new-space
 
-Upload the contents of streamlit_app to the Space root using this command from
-the project root. The helper can also create the Docker Space if it is new.
+Sign in to Hugging Face with a write token, then upload the app files from the
+project root. Replace YOUR_HF_USERNAME with your account name.
 
+  hf auth login
   python streamlit_app/upload_to_hf.py --repo-type space --repo-id YOUR_HF_USERNAME/urdu-english-chat-app --folder streamlit_app
 
-Confirm that Dockerfile, app.py, requirements.txt, README.md, sample_prompts.json,
-project_data.json, and .streamlit/config.toml are at the Space root.
+Set MODEL_ID in the Space's Variables and secrets settings. If the checkpoint
+is private, also configure the HF_TOKEN secret with read access.
 
-In the Space settings, add MODEL_ID as a variable with the model repository
-ID from step 1. For a private model, add HF_TOKEN as a Space secret with
-permission to read that repository.
-
-Open the Space after it finishes building. Check the model status, try a
-short prompt in each language, and open the Evaluation tab. If the trained
-model fails to load, check the Space logs, MODEL_ID, the checkpoint files,
-and read access to the model repository.
-
-Docker Space documentation
-https://huggingface.co/docs/hub/spaces-sdks-docker
+  https://huggingface.co/docs/hub/spaces-sdks-docker

@@ -1,10 +1,16 @@
 [theme]
 base = "light"
-primaryColor = "#4F46E5"
-backgroundColor = "#F5F7FB"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
+primaryColor = "#26644E"
+backgroundColor = "#F6F7EF"
+secondaryBackgroundColor = "#FCFDF8"
+textColor = "#1C3329"
 font = "sans serif"
+
+[theme.sidebar]
+primaryColor = "#B1D9BF"
+backgroundColor = "#172F26"
+secondaryBackgroundColor = "#2B4C3D"
+textColor = "#EEF5ED"
 
 [client]
 toolbarMode = "minimal"

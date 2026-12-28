@@ -1,5 +1,5 @@
 ---
-title: Urdu English Bilingual Chat
+title: Zabaan — Urdu and English Chat
 emoji: "💬"
 colorFrom: indigo
 colorTo: blue
@@ -10,7 +10,7 @@ license: apache-2.0
 short_description: Bilingual Urdu-English chat app with Qwen2.5-0.5B CPT+SFT
 ---
 
-# Urdu-English Bilingual Assistant
+# Zabaan
 
 Streamlit application for **Qwen2.5-0.5B** adapted with continual pre-training
 (CPT) and supervised fine-tuning (SFT) on Urdu and English.
@@ -18,11 +18,10 @@ Streamlit application for **Qwen2.5-0.5B** adapted with continual pre-training
 Deployment team: Ch Daniyal (453835), Syed Danish (463657), and Malik Hassaan
 (460233).
 
-The interface has four views: Chat, Overview, Evaluation, and Deployment. It
-uses a colored theme with high contrast, automatic right-to-left Urdu
-rendering, visible model status, sampling presets, example prompts, transcript
-download and clear help text. The Evaluation view includes colored charts of
-held-out perplexity, perplexity change and rubric scores.
+The workspace includes Chat, Model, Evaluation, and Deployment views. Chat has
+right-to-left Urdu rendering, a bilingual prompt library, generation controls,
+and transcript export. The model loads when the first prompt is sent. The
+Evaluation view includes interactive charts for perplexity and rubric scores.
 
 ## Model loading order
 
@@ -43,6 +42,7 @@ MODEL_ID = <your-hf-username>/qwen2.5-0.5b-urdu-english-cpt-sft
 | File | Purpose |
 |---|---|
 | `app.py` | Streamlit chat and project views |
+| `styles.css` | Workspace and responsive layout styles |
 | `Dockerfile` | Container for Hugging Face Docker Spaces |
 | `requirements.txt` | Python packages installed by Hugging Face Spaces |
 | `README.md` | This Space card (keep the YAML header) |

@@ -93,7 +93,7 @@ print(tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_to
   token behaviour is a known weakness.
 - The model is not a production assistant. Check important facts.
 
-## Authors
+## Research credits
 
-Muhammad Hassan (453837), Hamza Sultan (458446), Mahad Jawad (453833),
-Muhammad Ahmad (479599), Zakriya Mansoor (458368). December 2026.
+The original authors and their contributions are recorded in the
+[technical report](../../submission/Final_Project_Report.docx).

@@ -1,6 +1,6 @@
-# Urdu–English Compact Language Model
+# Zabaan
 
-A Streamlit chat app and research repository for Qwen2.5-0.5B adapted to Urdu and English through continual pre-training (CPT) and supervised fine-tuning (SFT).
+A bilingual Streamlit workspace for chatting in Urdu and English with a fine-tuned Qwen2.5-0.5B checkpoint. The app includes a bilingual prompt library, right-to-left Urdu rendering, and interactive model evaluation.
 
 ## Project team
 
@@ -10,7 +10,7 @@ A Streamlit chat app and research repository for Qwen2.5-0.5B adapted to Urdu an
 | Syed Danish | 463657 | Team member |
 | Malik Hassaan | 460233 | Team member |
 
-The checkpoint and benchmark results come from the original research project. Its authors are credited in the [model card](model_registry/final_bilingual/README.md) and [technical report](submission/Final_Project_Report.docx).
+The checkpoint and benchmark results come from the original research project. Its authors are credited in the [technical report](submission/Final_Project_Report.docx).
 
 ## Run locally
 
@@ -24,17 +24,30 @@ python -m streamlit run streamlit_app/app.py
 To use the trained checkpoint, place its complete files in `model_registry/final_bilingual/`, or set `MODEL_ID` before starting Streamlit.
 
 ```powershell
-$env:MODEL_ID = "YOUR_HF_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft"
+$env:MODEL_ID = "owner/model-name"
 python -m streamlit run streamlit_app/app.py
 ```
 
-The app uses `Qwen/Qwen2.5-0.5B-Instruct` as its labeled fallback. Git tracks the checkpoint configuration and model card. Obtain `model.safetensors` and `tokenizer.json` separately to run or publish the trained checkpoint.
+The app loads the model on the first prompt. Git tracks the checkpoint configuration and model card. When using the hosted checkpoint, Streamlit downloads the weights and tokenizer directly from Hugging Face. If a trained model is unavailable, the app labels the Qwen2.5-0.5B-Instruct fallback.
 
-## Deploy under your account
+## Deploy on Streamlit Community Cloud
 
-Create a Docker Space on Hugging Face under your own account. Upload the contents of `streamlit_app/` to the Space root and set the `MODEL_ID` variable to a model repository the Space can read. For a private model, add an `HF_TOKEN` secret with read access.
+Push the app code to your GitHub repository. In [Streamlit Community Cloud](https://share.streamlit.io/), create an app with these settings:
 
-The [deployment guide](streamlit_app/DEPLOYMENT_INSTRUCTIONS.txt) includes commands for uploading the model and the app.
+| Setting | Value |
+| --- | --- |
+| GitHub repository | `Ch-Daniyal-Akhtar/urdu-english-llm` |
+| Branch | `main` |
+| Main file path | `streamlit_app/app.py` |
+| Python version | `3.11` |
+
+Add the hosted checkpoint's repository ID in **Advanced settings → Secrets**.
+
+```toml
+MODEL_ID = "owner/model-name"
+```
+
+After deploying, send a prompt and check for **Trained model · Hub**. The public checkpoint can be read anonymously. For a private checkpoint, add a Hugging Face read token as `HF_TOKEN`. See the [deployment guide](streamlit_app/DEPLOYMENT_INSTRUCTIONS.txt) for local and Docker Space instructions.
 
 ## Repository structure
 

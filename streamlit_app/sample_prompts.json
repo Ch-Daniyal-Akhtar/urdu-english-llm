@@ -1,6 +1,7 @@
 [
   {
     "label": "Urdu QA: capital of Pakistan",
+    "label_ur": "پاکستان کا دارالحکومت",
     "category": "QA",
     "language": "Urdu",
     "prompt": "پاکستان کا دارالحکومت کیا ہے؟ مختصر جواب دیں۔"
@@ -13,6 +14,7 @@
   },
   {
     "label": "Urdu summarization",
+    "label_ur": "اردو میں خلاصہ",
     "category": "Summarization",
     "language": "Urdu",
     "prompt": "درج ذیل کا زیادہ سے زیادہ دو اردو جملوں میں خلاصہ کریں:\nایک بیکری نے ایک ماہ دوبارہ استعمال ہونے والے ڈبے آزمائے۔ گاہکوں نے قابل واپسی ضمانتی رقم دی۔ پیکنگ کا کچرا کم ہوا مگر ڈبے دھونے میں عملے کا زیادہ وقت لگا۔"
@@ -25,6 +27,7 @@
   },
   {
     "label": "Urdu to English translation",
+    "label_ur": "اردو سے انگریزی ترجمہ",
     "category": "Translation",
     "language": "Urdu to English",
     "prompt": "اس جملے کا انگریزی میں ترجمہ کریں اور صرف ترجمہ لکھیں:\nصبح کی سیر صحت کے لیے اچھی ہے۔"
@@ -37,6 +40,7 @@
   },
   {
     "label": "Urdu math word problem",
+    "label_ur": "ریاضی کا سوال",
     "category": "Math",
     "language": "Urdu",
     "prompt": "ایک دکان پر تین کاپیاں ۲۴۰ روپے کی ہیں۔ پانچ کاپیاں کتنے روپے کی ہوں گی؟ سادہ حساب لکھیں۔"

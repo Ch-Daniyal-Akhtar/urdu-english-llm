@@ -105,7 +105,7 @@
     "model_path": "model_registry/final_bilingual",
     "model_size": "1.98 GB (float32, full merged weights)",
     "model_files": ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "generation_config.json", "chat_template.jinja", "README.md (model card)"],
-    "space_files": ["Dockerfile", "app.py", "requirements.txt", "README.md", "sample_prompts.json", "project_data.json", ".streamlit/config.toml"],
+    "space_files": ["Dockerfile", "app.py", "styles.css", "requirements.txt", "README.md", "sample_prompts.json", "project_data.json", ".streamlit/config.toml"],
     "env_vars": [
       {"name": "MODEL_ID", "meaning": "Merged model repo id or local folder. Recommended value is your Hugging Face repo for the merged CPT+SFT model."},
       {"name": "ADAPTER_ID", "meaning": "LoRA adapter repo id or local folder, used only when MODEL_ID is empty."},
