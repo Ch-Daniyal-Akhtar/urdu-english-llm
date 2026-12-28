@@ -32,7 +32,7 @@ The app loads the model on the first prompt. Git tracks the checkpoint configura
 
 ## Deploy on Streamlit Community Cloud
 
-Push the app code to your GitHub repository. In [Streamlit Community Cloud](https://share.streamlit.io/), create an app with these settings:
+Open the prefilled deployment form and grant Streamlit access to the project repository if prompted. [GitHub repository](https://github.com/Ch-Daniyal-Akhtar/urdu-english-llm) · [Deploy Zabaan](https://share.streamlit.io/deploy?repository=Ch-Daniyal-Akhtar%2Furdu-english-llm&branch=main&mainModule=streamlit_app%2Fapp.py)
 
 | Setting | Value |
 | --- | --- |
